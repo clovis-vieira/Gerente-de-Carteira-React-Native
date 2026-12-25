@@ -13,27 +13,32 @@
 import { registerRootComponent } from "expo";
 import { createStaticNavigation } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import Inicio from "./src/app/inicio/App";
-import About from "./src/app/inicio/About";
-import Index from "./src/app/Home/App";
-import Home from "./src/Index";
-import CadAtivos from "./src/CadAtivos";
+// import Inicio from "./src/app/inicio/App";
+// import About from "./src/app/inicio/About";
+// import Index from "./src/app/Home/App";
+// import Home from "./src/Index";
+import { InicioScreen } from "./src/screens/InicioScreen";
+// import CadAtivos from "./src/CadAtivos";
 
 const RootStack = createNativeStackNavigator({
-	initialRouteName: "Inicio",
+	initialRouteName: "InicioScreen",
 	screens: {
-		Inicio: {
-			screen: Inicio,
-			options: { title: "Index" },
+		InicioScreen: {
+			screen: InicioScreen,
+			options: { title: "Gerente de Carteira" },
 		},
+		// Inicio: {
+		// 	screen: Inicio,
+		// 	options: { title: "Index" },
+		// },
 		// About: {
 		// 	screen: About,
 		// 	options: { title: "Sobre" },
 		// },
-		Index: {
-			screen: Index,
-			options: { title: "Principal" },
-		},
+		// Index: {
+		// 	screen: Index,
+		// 	options: { title: "Principal" },
+		// },
 		// Home: {
 		// 	screen: Home,
 		// 	options: { title: "Home" },
