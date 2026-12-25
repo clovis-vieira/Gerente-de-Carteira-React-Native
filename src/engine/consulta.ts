@@ -23,7 +23,7 @@ export async function consulta(
 			? `https://corsproxy.io/?key=${corsProxyKey}&url=https%3A%2F%2Fquery1.finance.yahoo.com/v8/finance/chart/${symbol}.SA?period1=${data2}&period2=${data1}&interval=1d`
 			: url;
 
-	var myHeaders = new Headers({
+	const myHeaders = new Headers({
 		"User-Agent":
 			"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/100.0.4896.88 Safari/537.36",
 		"Accept-Language": "en-US,en;q=0.9",

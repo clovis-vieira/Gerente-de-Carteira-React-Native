@@ -1,16 +1,12 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { StatusBar } from "expo-status-bar";
-import { Button, Text, ScrollView } from "react-native";
-import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
-import { useNavigation } from "@react-navigation/native";
+import { Text, ScrollView, View, StyleSheet } from "react-native";
 import Card from "@/components/Card";
-import { styles } from "./styles";
 import { carregarCarteiraDoBanco, type Carteira } from "@/engine/carteira";
 
-export default function Index() {
+export function ShowCarteira() {
 	const [carteiraDb, setCarteiraDb] = useState<Carteira>({});
 	const [carregandoDb, setCarregandoDb] = useState(true);
-	const navigation = useNavigation<any>();
 
 	useEffect(() => {
 		let ativo = true;
@@ -45,8 +41,8 @@ export default function Index() {
 	}
 
 	return (
-		<SafeAreaProvider>
-			<SafeAreaView style={styles.container}>
+		<>
+			<View style={styles.container}>
 				<StatusBar animated={true} />
 				<Text style={styles.text}>Ativos:</Text>
 				{carregandoDb ? (
@@ -56,11 +52,25 @@ export default function Index() {
 						{Object.keys(carteiraDb).map(poeCard)}
 					</ScrollView>
 				)}
-				<Button
-					title="Retornar"
-					onPress={() => navigation.navigate("Inicio")}
-				/>
-			</SafeAreaView>
-		</SafeAreaProvider>
+			</View>
+		</>
 	);
 }
+
+const styles = StyleSheet.create({
+	container: {
+		flex: 1,
+		backgroundColor: "#abc0ff",
+		alignItems: "center",
+		justifyContent: "center",
+	},
+	text: {
+		fontSize: 20,
+		color: "#fff",
+		fontWeight: "bold",
+	},
+	textp: {
+		fontSize: 25,
+		color: "#fff",
+	},
+});
