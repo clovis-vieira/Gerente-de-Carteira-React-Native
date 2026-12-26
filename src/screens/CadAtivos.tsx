@@ -11,6 +11,8 @@ import { Botao } from "../components/Botao";
 export const CadAtivos = () => {
 	const [ticker, setTicker] = useState("");
 	const [quantidade, setQuantidade] = useState("");
+	const [preco, setPreco] = useState("");
+	const [dataCompra, setDataCompra] = useState("");
 
 	function limparTela() {
 		setQuantidade("");
@@ -22,11 +24,11 @@ export const CadAtivos = () => {
 
 		const posicaoAtivo: PosicaoAtivo = {
 			quantidade: Number(quantidade),
-			precoAnterior: 0,
+			precoAnterior: Number(preco),
 			precoAtual: 0,
 		};
 
-		await db.runAsync("DELETE FROM posicoes WHERE ticker = ?", ["ABCB4"]);
+		// await db.runAsync("DELETE FROM posicoes WHERE ticker = ?", ["ABCB4"]);
 
 		salvarCarteiraSqlite(db, { [ticker]: posicaoAtivo });
 		const carteira = await carregarCarteiraSqlite(db);
@@ -51,6 +53,21 @@ export const CadAtivos = () => {
 					onChangeText={setQuantidade}
 					keyboardType="numeric"
 					placeholder="Quantidade do ativo"
+					style={styles.boxTextInput}
+				/>
+				<Text style={styles.boxText}>Preço de compra:</Text>
+				<TextInput
+					value={preco}
+					onChangeText={setPreco}
+					keyboardType="numeric"
+					placeholder="Preço de compra do ativo"
+					style={styles.boxTextInput}
+				/>
+				<Text style={styles.boxText}>Data da compra:</Text>
+				<TextInput
+					value={dataCompra}
+					onChangeText={setDataCompra}
+					placeholder="Data da compra do ativo"
 					style={styles.boxTextInput}
 				/>
 				<View style={styles.containerBotoes}>
