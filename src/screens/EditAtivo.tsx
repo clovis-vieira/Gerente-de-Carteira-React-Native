@@ -5,8 +5,8 @@ import {
 	type PosicaoAtivo,
 	abrirBancoCarteira,
 	carregarCarteiraSqlite,
-} from "../db/sqlite";
-import { Botao } from "../components/Botao";
+} from "@/db/sqlite";
+import { Botao } from "@/components/Botao";
 
 export const EditAtivo = () => {
 	const [ticker, setTicker] = useState("");
@@ -20,13 +20,15 @@ export const EditAtivo = () => {
 	async function apagarAtivo() {
 		const db = await abrirBancoCarteira();
 		await db.runAsync("DELETE FROM posicoes WHERE ticker = ?", [
-			ticker.toUpperCase(),
+			ticker.trim().toUpperCase(),
 		]);
 		limparTela();
 	}
 
 	async function atualizarAtivo() {
 		const db = await abrirBancoCarteira();
+
+		const atual = 0;
 
 		const posicaoAtivo: PosicaoAtivo = {
 			quantidade: Number(quantidade),

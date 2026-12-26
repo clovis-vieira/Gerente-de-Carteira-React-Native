@@ -1,10 +1,15 @@
 import { StyleSheet, Text, View } from "react-native";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { CadAtivos } from "./CadAtivos";
 import { EditAtivo } from "./EditAtivo";
 import { ShowCarteira } from "./ShowCarteira";
-import { Botao } from "../components/Botao";
+import { Botao } from "@/components/Botao";
+import {
+	recuperarAtivoSqlite,
+	abrirBancoCarteira,
+	PosicaoAtivo,
+} from "@/db/sqlite";
 
 type AbaAtiva = "carteira" | "cadastro" | "edicao" | "sobre";
 
@@ -14,7 +19,24 @@ export const InicioScreen = () => {
 
 	// const db: null = null;
 
+	const [petr4Info, setPetr4Info] = useState<PosicaoAtivo | null>(null);
 	const [aba, setAba] = useState<AbaAtiva>("carteira");
+
+	useEffect(() => {
+		if (aba !== "sobre") return;
+
+		let ativo = true;
+
+		(async () => {
+			try {
+				const db = await abrirBancoCarteira();
+				const dados = await recuperarAtivoSqlite(db, "PETR4");
+				if (ativo) setPetr4Info(dados);
+			} catch (err) {
+				console.warn("Erro ao recuperar PETR4:", err);
+			}
+		})();
+	}, [aba]);
 
 	function renderConteudo() {
 		switch (aba) {
@@ -23,9 +45,12 @@ export const InicioScreen = () => {
 
 			case "sobre":
 				return (
-					<>
-						<Text>Sobre</Text>
-					</>
+					<View>
+						<Text>
+							PETR4 qtd:{" "}
+							{petr4Info?.precoAtual ?? "carregando..."}
+						</Text>
+					</View>
 				);
 			// <About />;
 			case "carteira":
