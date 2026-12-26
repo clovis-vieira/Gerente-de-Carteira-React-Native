@@ -89,7 +89,11 @@ const Card = ({
 			.then((r) => {
 				if (!ativo) return;
 				const anterior = precoAtualInicial;
-				setPrecoAnt(anterior);
+				if (preco > 0) {
+					setPrecoAnt(preco);
+				} else {
+					setPrecoAnt(anterior);
+				}
 				setPreco(r.valor);
 				setNome(r.nome);
 				setPregao(r.pregao);
@@ -102,7 +106,7 @@ const Card = ({
 		return () => {
 			ativo = false;
 		};
-	}, [ticker, precoAtualInicial, onAtualizarPreco]);
+	}, [preco, ticker, precoAtualInicial, onAtualizarPreco]);
 
 	const cor = obterCorSinal(preco, precoAnt);
 
@@ -170,6 +174,7 @@ export const styles = StyleSheet.create({
 		borderWidth: 0.5,
 		width: 400,
 		alignItems: "center",
+		marginVertical: 10,
 	},
 	containervitem: {
 		flexDirection: "column",

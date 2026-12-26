@@ -92,6 +92,25 @@ export async function carregarCarteiraSqlite(
 	});
 	return carteira;
 }
+export async function recuperarAtivoSqlite(
+	db: SQLite.SQLiteDatabase,
+	ticker: string,
+): Promise<PosicaoAtivo> {
+	const ativo = await db.getAllAsync<LinhaCarteira>(
+		"SELECT ticker, quantidade, preco_anterior, preco_atual FROM posicoes WHERE TICKER = ?",
+		[ticker],
+	);
+
+	console.log(ativo[0]);
+
+	const resposta: PosicaoAtivo = {
+		id: 0,
+		quantidade: ativo[0].quantidade,
+		precoAnterior: ativo[0].preco_anterior,
+		precoAtual: ativo[0].preco_atual,
+	};
+	return resposta;
+}
 
 export async function atualizarPrecoSqlite(
 	db: SQLite.SQLiteDatabase,

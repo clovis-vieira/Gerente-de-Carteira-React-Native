@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { StatusBar } from "expo-status-bar";
 import { Text, ScrollView, View, StyleSheet } from "react-native";
 import Card from "@/components/Card";
+import { CardSoma } from "@/components/CardSoma";
 import { carregarCarteiraDoBanco, type Carteira } from "@/engine/carteira";
 
 export function ShowCarteira() {
@@ -24,6 +25,8 @@ export function ShowCarteira() {
 			ativo = false;
 		};
 	}, []);
+
+	console.log(carteiraDb);
 
 	function poeCard(ticker: string): ReactNode {
 		const pos = carteiraDb[ticker];
@@ -48,9 +51,12 @@ export function ShowCarteira() {
 				{carregandoDb ? (
 					<Text style={styles.text}>Carregando carteira...</Text>
 				) : (
-					<ScrollView>
-						{Object.keys(carteiraDb).map(poeCard)}
-					</ScrollView>
+					<>
+						<CardSoma versaoRecarga={0} carteira={carteiraDb} />
+						<ScrollView>
+							{Object.keys(carteiraDb).map(poeCard)}
+						</ScrollView>
+					</>
 				)}
 			</View>
 		</>
