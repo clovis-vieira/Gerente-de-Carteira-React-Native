@@ -101,8 +101,6 @@ export async function recuperarAtivoSqlite(
 		[ticker],
 	);
 
-	console.log(ativo[0]);
-
 	const resposta: PosicaoAtivo = {
 		id: 0,
 		quantidade: ativo[0].quantidade,

@@ -5,17 +5,17 @@ import {
 	type PosicaoAtivo,
 	abrirBancoCarteira,
 	carregarCarteiraSqlite,
+	recuperarAtivoSqlite,
 } from "@/db/sqlite";
+import { consulta } from "@/engine/consulta";
 import { Botao } from "@/components/Botao";
 
 export const EditAtivo = () => {
 	const [ticker, setTicker] = useState("");
 	const [quantidade, setQuantidade] = useState("");
-
-	function limparTela() {
-		setQuantidade("");
-		setTicker("");
-	}
+	const [preco, setPreco] = useState("");
+	const [dataCompra, setDataCompra] = useState("");
+	const [precoAnterior, setPrecoAnterior] = useState("");
 
 	async function apagarAtivo() {
 		const db = await abrirBancoCarteira();
@@ -25,21 +25,94 @@ export const EditAtivo = () => {
 		limparTela();
 	}
 
+	async function buscaCotacao() {
+		const simbolo = String(ticker.toUpperCase().trim());
+		setTicker(simbolo);
+		if (simbolo.length < 5) return;
+		try {
+			const resposta = await consulta(simbolo);
+			if (Number.isFinite(resposta.valor) && resposta.valor > 0) {
+				setPreco(String(resposta.valor));
+				const valores = await buscarAtivo();
+				if (valores) {
+					setQuantidade(String(valores.quantidade));
+					setPrecoAnterior(String(valores.precoAnterior));
+				}
+			}
+		} catch (e) {
+			console.warn(`Houve um erro na consulta ao ativo ${simbolo}`, e);
+		}
+	}
+
+	function limparTela() {
+		setQuantidade("");
+		setTicker("");
+	}
+
+	// useEffect(() => {
+	// 	const simbolo = ticker.trim().toUpperCase();
+	// 	if (simbolo.length < 4) return;
+
+	// 	let ativo = true;
+	// 	async function interna() {
+	// 		try {
+	// 			const resposta = await consulta(simbolo);
+	// 			if (!ativo) return;
+	// 			if (resposta.valor > 0 && Number.isFinite(resposta.valor)) {
+	// 				setPreco(String(resposta.valor));
+	// 			}
+	// 		} catch (e) {
+	// 			if (ativo) {
+	// 				console.warn(`Falha ao consultar ${simbolo}:`, e);
+	// 			}
+	// 		}
+	// 	}
+	// 	interna();
+	// 	return () => {
+	// 		ativo = false;
+	// 	};
+	// }, [ticker]);
+
+	// async function cadastraAtivo() {
+	// 	const db = await abrirBancoCarteira();
+
+	// 	const posicaoAtivo: PosicaoAtivo = {
+	// 		quantidade: Number(quantidade),
+	// 		precoAtual: Number(preco),
+	// 		precoAnterior: Number(precoAnterior),
+	// 	};
+	// }
+
 	async function atualizarAtivo() {
 		const db = await abrirBancoCarteira();
 
-		const atual = 0;
+		// const atual = await consulta(ticker);
 
 		const posicaoAtivo: PosicaoAtivo = {
 			quantidade: Number(quantidade),
-			precoAnterior: 0,
-			precoAtual: 0,
+			precoAnterior: Number(precoAnterior),
+			precoAtual: Number(preco),
 		};
 
 		salvarCarteiraSqlite(db, { [ticker]: posicaoAtivo });
 		const carteira = await carregarCarteiraSqlite(db);
 		console.log("Carteira SQLite:", JSON.stringify(carteira, null, 2));
 		limparTela();
+	}
+
+	async function buscarAtivo() {
+		const simbolo = ticker.trim().toUpperCase();
+		const db = await abrirBancoCarteira();
+
+		try {
+			const resposta = await recuperarAtivoSqlite(db, simbolo);
+			return resposta;
+		} catch (e) {
+			console.warn(
+				`Houve um erro na consulta à database de ${ticker}`,
+				e,
+			);
+		}
 	}
 
 	return (
@@ -52,6 +125,7 @@ export const EditAtivo = () => {
 					onChangeText={setTicker}
 					placeholder="Ticker do ativo"
 					style={styles.boxTextInput}
+					onBlur={buscaCotacao}
 				/>
 				<Text style={styles.boxText}>Quantidade:</Text>
 				<TextInput
@@ -59,6 +133,21 @@ export const EditAtivo = () => {
 					onChangeText={setQuantidade}
 					keyboardType="numeric"
 					placeholder="Quantidade do ativo"
+					style={styles.boxTextInput}
+				/>
+				<Text style={styles.boxText}>Preço de compra:</Text>
+				<TextInput
+					value={precoAnterior}
+					onChangeText={setPrecoAnterior}
+					keyboardType="numeric"
+					placeholder="Preço de compra do ativo"
+					style={styles.boxTextInput}
+				/>
+				<Text style={styles.boxText}>Data da compra:</Text>
+				<TextInput
+					value={dataCompra}
+					onChangeText={setDataCompra}
+					placeholder="Data da compra do ativo"
 					style={styles.boxTextInput}
 				/>
 				<View style={styles.containerBotoes}>

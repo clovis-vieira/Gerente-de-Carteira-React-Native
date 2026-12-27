@@ -3,20 +3,35 @@ import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import Entypo from "@expo/vector-icons/Entypo";
 import AntDesign from "@expo/vector-icons/AntDesign";
 import { consulta } from "@/engine/consulta";
+import {
+	recuperarAtivoSqlite,
+	abrirBancoCarteira,
+	type PosicaoAtivo,
+} from "@/db/sqlite";
 
 type propCard = {
 	id?: number;
 	ticker: string;
 	quantidade: number;
 	numero?: number;
-	precoAnteriorInicial?: number;
-	precoAtualInicial?: number;
+	precoAnterior?: number;
+	precoAtual?: number;
 	onAtualizarPreco?: (
 		ticker: string,
 		novoPreco: number,
 		precoAnterior: number,
 	) => void;
 };
+
+interface ExportaCard {
+	id?: number;
+	ticker: string;
+	quantidade: number;
+	numero?: number;
+	nome: string;
+	precoAnterior?: number;
+	precoAtual?: number;
+}
 
 function formataData(data_: string): string {
 	if (!data_ || data_.length < 10) return "--/--/----";
@@ -73,40 +88,85 @@ function IconeSinal({ cor }: { cor: "green" | "red" | "blue" }) {
 const Card = ({
 	ticker,
 	quantidade,
-	precoAnteriorInicial = 0,
-	precoAtualInicial = 0,
+	precoAnterior = 0,
+	precoAtual = 0,
+	numero,
 	onAtualizarPreco,
 }: propCard) => {
-	const [preco, setPreco] = useState(precoAtualInicial);
-	const [precoAnt, setPrecoAnt] = useState(precoAnteriorInicial);
+	const [preco, setPreco] = useState(precoAtual);
+	const [precoAnt, setPrecoAnt] = useState(numero);
 	const [nome, setNome] = useState("");
 	const [pregao, setPregao] = useState("");
+	let x: PosicaoAtivo = {
+		quantidade: 0,
+		precoAnterior: 0,
+		precoAtual: 0,
+	};
+	const [anterior, setAnterior] = useState(x);
+
+	async function auxiliar() {
+		try {
+			const db = await abrirBancoCarteira();
+			const anterior = await recuperarAtivoSqlite(db, ticker);
+			setAnterior(anterior);
+			const r = await consulta(ticker);
+			setPreco(r.valor);
+			setNome(r.nome);
+			setPregao(r.pregao);
+			// onAtualizarPreco?.(ticker, r.valor, precoAnt);
+		} catch (e) {
+			console.warn(`Erro na leitura dos dados de ${ticker}`, e);
+		}
+	}
+
+	console.log(anterior);
 
 	useEffect(() => {
-		let ativo = true;
-
-		consulta(ticker)
-			.then((r) => {
-				if (!ativo) return;
-				const anterior = precoAtualInicial;
-				if (preco > 0) {
-					setPrecoAnt(preco);
-				} else {
-					setPrecoAnt(anterior);
-				}
+		async function auxiliar() {
+			try {
+				const db = await abrirBancoCarteira();
+				const anterior = await recuperarAtivoSqlite(db, ticker);
+				setAnterior(anterior);
+				const r = await consulta(ticker);
 				setPreco(r.valor);
 				setNome(r.nome);
 				setPregao(r.pregao);
-				onAtualizarPreco?.(ticker, r.valor, anterior);
-			})
-			.catch((err) => {
-				console.warn(`Falha ao consultar ${ticker}:`, err);
-			});
+				// onAtualizarPreco?.(ticker, r.valor, precoAnt);
+			} catch (e) {
+				console.warn(`Erro na leitura dos dados de ${ticker}`, e);
+			}
+		}
 
-		return () => {
-			ativo = false;
-		};
-	}, [preco, ticker, precoAtualInicial, onAtualizarPreco]);
+		auxiliar();
+		// let ativo = true;
+
+		// consulta(ticker)
+		// 	.then((r) => {
+		// 		if (!ativo) return;
+		// 		const preco = r.valor;
+		// 		// if (preco > 0) {
+		// 		// 	auxiliar();
+		// 		// 	setPrecoAnt(anterior.precoAnterior);
+		// 		// }
+		// 		setPreco(r.valor);
+		// 		setNome(r.nome);
+		// 		setPregao(r.pregao);
+		// 		// onAtualizarPreco?.(ticker, r.valor, precoAnt);
+		// 	})
+		// 	.catch((err) => {
+		// 		console.warn(`Falha ao consultar ${ticker}:`, err);
+		// 	});
+		// // async function buscaAnterior(): Promise<number> {
+		// // 	recuperarAtivoSqlite(await abrirBancoCarteira(), ticker)
+		// // 		.then((r) => setPrecoAnt(r.precoAnterior))
+		// // 		.catch((e) => console.warn(e));
+		// // 	return precoAnt;
+		// // }
+
+		// return () => {
+		// 	ativo = false;
+		// };
+	}, [ticker]);
 
 	const cor = obterCorSinal(preco, precoAnt);
 
@@ -114,6 +174,14 @@ const Card = ({
 		<TouchableOpacity
 			style={[styles.containerCard, { backgroundColor: cor }]}
 			onPress={() => {
+				const card = {
+					ticker: ticker,
+					precoAnterior: precoAnt,
+					preco: preco,
+					nome: nome,
+					quantidade: quantidade,
+				};
+				console.log(`Saída do card de ${card.ticker}`, card);
 				// ajuste aqui se quiser abrir detalhes ou disparar ação do card
 			}}
 		>

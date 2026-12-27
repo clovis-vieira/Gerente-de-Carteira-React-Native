@@ -36,7 +36,7 @@ export function ShowCarteira() {
 			<Card
 				key={ticker}
 				id={pos.id ?? 0}
-				numero={pos.quantidade}
+				numero={pos.precoAnterior}
 				ticker={ticker}
 				quantidade={pos.quantidade}
 			/>
