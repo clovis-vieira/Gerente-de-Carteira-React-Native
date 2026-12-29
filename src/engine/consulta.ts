@@ -1,6 +1,10 @@
 import { Platform } from "react-native";
 
-type Busca = { nome: string; valor: number; pregao: string };
+export interface Busca {
+	nome: string;
+	valor: number;
+	pregao: string;
+}
 
 export async function consulta(
 	symbol: string,
@@ -35,18 +39,20 @@ export async function consulta(
 
 	let x = await fetch(url2, { headers: myHeaders });
 	let y = await x.text().then((y) => JSON.parse(y));
-	const nome = y.chart.result[0].meta.longName;
-	const tam = y.chart.result[0].indicators.adjclose.length;
-	const tam2 = y.chart.result[0].indicators.adjclose[tam - 1].adjclose.length;
+	const nome = await y.chart.result[0].meta.longName;
+	const tam = await y.chart.result[0].indicators.adjclose.length;
+	const tam2 =
+		await y.chart.result[0].indicators.adjclose[tam - 1].adjclose.length;
 	const valor = Number(
-		y.chart.result[0].indicators.adjclose[tam - 1].adjclose[tam2 - 1],
+		await y.chart.result[0].indicators.adjclose[tam - 1].adjclose[tam2 - 1],
 	);
 	const pregao = new Date(
-		y.chart.result[0].timestamp[y.chart.result[0].timestamp.length - 1] *
-			1000,
+		(await y.chart.result[0].timestamp[
+			y.chart.result[0].timestamp.length - 1
+		]) * 1000,
 	)
 		.toISOString()
 		.split("T")[0];
 
-	return { nome: nome, valor: valor, pregao: pregao };
+	return { nome: await nome, valor: await valor, pregao: await pregao };
 }

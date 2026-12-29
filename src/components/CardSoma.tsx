@@ -8,6 +8,8 @@ import {
 	type Carteira,
 } from "@/db/sqlite";
 
+import { styles } from "@/components/Card";
+
 type CardSomaProps = {
 	carteira?: Carteira;
 	versaoRecarga?: number;
@@ -130,21 +132,40 @@ export const CardSoma = ({
 	const totais = carteira ? somarCarteira(carteira) : totaisDb;
 	const cor = obterCorSinal(totais.atual, totais.anterior);
 
+	console.log(cor);
+
 	return (
 		<TouchableOpacity
-			style={[styles.containerCard, { backgroundColor: cor }]}
+			style={[styles.containerCardSoma, { backgroundColor: cor }]}
 			onPress={onPress}
 		>
-			<IconeSinal cor={cor} />
-			<View style={styles.containervitem}>
+			<View
+			// style={{
+			// 	flex: 1,
+			// 	flexDirection: "column",
+			// 	justifyContent: "center",
+			// }}
+			>
+				<View
+					style={{
+						justifyContent: "center",
+						marginRight: 8,
+						flex: 1,
+					}}
+				>
+					<IconeSinal cor={cor} />
+				</View>
+			</View>
+			<View style={styles.containerv}>
 				<Text style={styles.fonteTitulo}>Resumo da Carteira</Text>
 				<View style={styles.containerh}>
-					<View style={styles.containervitem}>
+					<View style={styles.containerv}>
 						<Text style={styles.fonte}>Montante Atual</Text>
 						<Text style={styles.fonte}>
 							{formataValor(totais.atual)}
 						</Text>
 					</View>
+
 					<View style={styles.containervitem}>
 						<Text style={styles.fonte}>Montante Anterior</Text>
 						<Text style={styles.fonte}>
@@ -160,40 +181,3 @@ export const CardSoma = ({
 		</TouchableOpacity>
 	);
 };
-
-const styles = StyleSheet.create({
-	containerh: {
-		flexDirection: "row",
-		flexWrap: "wrap",
-		alignItems: "center",
-		gap: 8,
-	},
-	containerCard: {
-		flexDirection: "row",
-		borderStyle: "solid",
-		borderColor: "black",
-		borderRadius: 15,
-		borderWidth: 0.5,
-		width: 400,
-		alignItems: "center",
-		marginTop: 15,
-		paddingRight: 12,
-	},
-	containervitem: {
-		flexDirection: "column",
-		paddingLeft: 5,
-		paddingRight: 5,
-		paddingTop: 6,
-		paddingBottom: 6,
-		flexShrink: 1,
-	},
-	fonte: {
-		color: "#fff",
-		fontSize: 14,
-	},
-	fonteTitulo: {
-		color: "#fff",
-		fontSize: 18,
-		fontWeight: "bold",
-	},
-});

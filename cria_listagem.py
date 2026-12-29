@@ -3,8 +3,8 @@ import os
 from datetime import datetime 
 
 lista_raiz = ['App.json', 'index.ts', 'eslint.config.js', 'package.json']
-lista_dirs = ['src', 'src/app', 'src/components', 'src/db', 'src/engine', 
-              'src/components/Botao', 'src/components/Card']
+lista_dirs = ['src', 'src/components', 'src/db', 'src/engine', 
+              'src/screens', 'src/styles' ]
 
 arquivo_saida = f"{str(datetime.now()).replace(":", "_")}_fontes.txt"
 

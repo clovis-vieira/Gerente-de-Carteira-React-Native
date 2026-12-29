@@ -1,60 +1,46 @@
-import { StyleSheet, Text, View } from "react-native";
-import { useState, useEffect } from "react";
+import { StyleSheet, Text, View, Dimensions } from "react-native";
+import { useState } from "react";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
-import { CadAtivos } from "./CadAtivos";
 import { EditAtivo } from "./EditAtivo";
 import { ShowCarteira } from "./ShowCarteira";
+import { MovimentaAtivos } from "./MovimentaAtivos";
+import { Sobre } from "./Sobre";
 import { Botao } from "@/components/Botao";
-import {
-	recuperarAtivoSqlite,
-	abrirBancoCarteira,
-	PosicaoAtivo,
-} from "@/db/sqlite";
+import { atualizarCarteira } from "@/engine/carteira";
 
-type AbaAtiva = "carteira" | "cadastro" | "edicao" | "sobre";
+type AbaAtiva =
+	| "carteira"
+	| "compra"
+	| "venda"
+	| "sobre"
+	| "edicao"
+	| "atualizar";
 
 export const InicioScreen = () => {
-	// const db = await abrirBancoCarteira();
-	// const navigation = useNavigation<any>();
-
-	// const db: null = null;
-
-	const [petr4Info, setPetr4Info] = useState<PosicaoAtivo | null>(null);
 	const [aba, setAba] = useState<AbaAtiva>("carteira");
-
-	useEffect(() => {
-		if (aba !== "sobre") return;
-
-		let ativo = true;
-
-		(async () => {
-			try {
-				const db = await abrirBancoCarteira();
-				const dados = await recuperarAtivoSqlite(db, "PETR4");
-				if (ativo) setPetr4Info(dados);
-			} catch (err) {
-				console.warn("Erro ao recuperar PETR4:", err);
-			}
-		})();
-	}, [aba]);
+	const [versao, setVersao] = useState(0);
 
 	function renderConteudo() {
 		switch (aba) {
-			case "cadastro":
-				return <CadAtivos />;
+			case "compra":
+				return <MovimentaAtivos tipoOperacao="C" />;
+
+			case "venda":
+				return <MovimentaAtivos tipoOperacao="V" />;
 
 			case "sobre":
-				return (
-					<View>
-						<Text>
-							PETR4 qtd:{" "}
-							{petr4Info?.precoAtual ?? "carregando..."}
-						</Text>
-					</View>
-				);
+				return <Sobre />;
+			// (
+			// <View>
+			// 	<Text>Sobre...</Text>
+			// </View>
+			// );
 			// <About />;
+			case "atualizar":
+				return <ShowCarteira key={versao} />;
+
 			case "carteira":
-				return <ShowCarteira />;
+				return <ShowCarteira key={versao} />;
 
 			case "edicao":
 				return <EditAtivo />;
@@ -72,31 +58,61 @@ export const InicioScreen = () => {
 		<SafeAreaProvider>
 			<SafeAreaView style={styles.containerGlobal}>
 				<View style={styles.container}>{renderConteudo()}</View>
-				<View style={styles.containerBotoes}>
-					<Botao
-						title="Inclusão de Ativos"
-						onPress={() => {
-							setAba("cadastro");
-						}}
-					/>
-					<Botao
-						title="Exibição de Ativos"
-						onPress={() => {
-							setAba("carteira");
-						}}
-					/>
-					<Botao
-						title="Edição de Ativos"
-						onPress={() => {
-							setAba("edicao");
-						}}
-					/>
-					<Botao
-						title="Sobre"
-						onPress={() => {
-							setAba("sobre");
-						}}
-					/>
+				<View style={styles.caixaBotoes}>
+					<View style={styles.containerBotoes}>
+						<View style={{ flex: 1 }}>
+							<Botao
+								title="Exibir"
+								onPress={() => {
+									setAba("carteira");
+								}}
+							/>
+						</View>
+						<View style={{ flex: 1 }}>
+							<Botao
+								title="Compra"
+								onPress={() => {
+									setAba("compra");
+								}}
+							/>
+						</View>
+						<View style={{ flex: 1 }}>
+							<Botao
+								title="Venda"
+								onPress={() => {
+									setAba("venda");
+								}}
+							/>
+						</View>
+					</View>
+					<View style={styles.containerBotoes}>
+						<View style={{ flex: 1 }}>
+							<Botao
+								title="Atualizar"
+								onPress={async () => {
+									await atualizarCarteira();
+									setVersao((v) => v + 1);
+									setAba("carteira");
+								}}
+							/>
+						</View>
+						<View style={{ flex: 1 }}>
+							<Botao
+								title="Alteração"
+								onPress={() => {
+									setAba("edicao");
+								}}
+							/>
+						</View>
+						<View style={{ flex: 1 }}>
+							<Botao
+								title="Sobre"
+								onPress={() => {
+									setAba("sobre");
+								}}
+							/>
+						</View>
+					</View>
 				</View>
 			</SafeAreaView>
 		</SafeAreaProvider>
@@ -109,17 +125,38 @@ const styles = StyleSheet.create({
 		alignItems: "center",
 		justifyContent: "center",
 		flexDirection: "column",
+		marginTop: 10,
+		borderRadius: 25,
 	},
 	containerGlobal: {
 		flex: 1,
 		flexDirection: "column",
+		width: Dimensions.get("window").width * 0.9,
+		// height: Dimensions.get("window").height * 1.0,
+		alignSelf: "center",
 	},
 	containerBotoes: {
-		height: 50,
-		flex: 0.1,
+		flex: 1,
 		flexDirection: "row",
-		gap: 6,
+		gap: 5,
 		paddingHorizontal: 10,
-		paddingVertical: 8,
+		paddingVertical: 10,
+		bottom: 0,
+		// height: 15,
+		// borderWidth: 2,
+		justifyContent: "space-between",
+		// minHeight: 30,
+	},
+	caixaBotoes: {
+		flex: 0.1,
+		flexShrink: 0,
+		flexDirection: "column",
+		paddingTop: 10,
+		marginTop: 10,
+		marginBlock: 10,
+		marginBottom: 10,
+		gap: 3,
+		// borderWidth: 2,
+		justifyContent: "center",
 	},
 });

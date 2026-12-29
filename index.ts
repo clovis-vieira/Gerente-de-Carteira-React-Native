@@ -18,7 +18,6 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 // import Index from "./src/app/Home/App";
 // import Home from "./src/Index";
 import { InicioScreen } from "./src/screens/InicioScreen";
-// import CadAtivos from "./src/CadAtivos";
 
 const RootStack = createNativeStackNavigator({
 	initialRouteName: "InicioScreen",

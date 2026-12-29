@@ -1,0 +1,12 @@
+android/
+.agents/
+.claude/
+.expo/
+.vscode/
+node_modules/
+.env
+.gitignore
+*.txt
+.git/
+ios/
+dist/
