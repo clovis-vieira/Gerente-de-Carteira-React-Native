@@ -1,33 +1,42 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View, Alert } from "react-native";
 import {
 	carregarCarteiraSqlite,
 	carregarMovimentacoesSqlite,
-	abrirBancoCarteira,
 	resetDatabase,
 } from "@/db/sqlite";
 import { Botao } from "@/components/Botao";
+import { useEffect } from "react";
 
 export const Sobre = () => {
 	async function resultados() {
-		const db = await abrirBancoCarteira();
-		console.log("Carteira\n", await carregarCarteiraSqlite(db));
-		console.log("Movimentaçoes\n", await carregarMovimentacoesSqlite(db));
+		console.log("Carteira\n", await carregarCarteiraSqlite());
+		console.log("Movimentaçoes\n", await carregarMovimentacoesSqlite());
 	}
 
 	async function reset() {
 		await resetDatabase();
 	}
 
-	resultados();
+	useEffect(() => {
+		resultados();
+	}, []);
+
+	// resultados();
 
 	return (
-		<View>
+		<View style={{ flex: 1 }}>
 			<View style={styles.container}>
 				<View style={styles.containerBloco}>
 					<Text>first</Text>
 				</View>
 				<View style={styles.containerBotao}>
-					<Botao title="Reset" onPress={reset} />
+					<Botao
+						title="Reset"
+						onPress={async () => {
+							await reset();
+							Alert.alert("Database ressetada.");
+						}}
+					/>
 				</View>
 			</View>
 		</View>

@@ -1,12 +1,10 @@
 {
-  "name": "my-app",
+  "name": "gerente-de-carteira",
   "version": "1.0.0",
-  "main": "index.ts",
+  "main": "index.tsx",
   "type": "module",
   "dependencies": {
     "@expo/vector-icons": "^15.1.1",
-    "@react-navigation/native": "^7.5.5",
-    "@react-navigation/native-stack": "^7.22.0",
     "expo": "^58.1.5",
     "expo-constants": "~58.0.16",
     "expo-font": "~58.0.12",

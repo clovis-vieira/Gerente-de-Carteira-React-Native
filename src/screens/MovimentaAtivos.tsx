@@ -155,6 +155,7 @@ export const MovimentaAtivos = ({ tipoOperacao }: MovimentaAtivosProps) => {
 				"Carteira SQLite:",
 				JSON.stringify(carteiraAtual, null, 2),
 			);
+			console.log(precoAnterior);
 
 			limparTela();
 		} catch (e) {

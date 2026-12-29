@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "my-app",
-    "slug": "my-app",
+    "name": "Gerente de Carteira",
+    "slug": "gerente-de-carteira",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -38,8 +38,9 @@
         }
       },
       "eas": {
-        "projectId": "b290a040-50ea-4d72-bed4-2927bef6fe02"
+        "projectId": "414a5321-9809-4109-8efb-06e3ec6b2f0b"
       }
-    }
+    },
+    "owner": "clovis_vieira"
   }
 }

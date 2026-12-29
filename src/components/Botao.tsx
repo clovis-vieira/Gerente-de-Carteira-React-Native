@@ -35,11 +35,12 @@ export const Botao = ({ onPress, title, style, disabled }: BotaoProps) => {
 
 const styles = StyleSheet.create({
 	container: {
+		flex: 1,
 		// marginTop: 30,
 		// marginBottom: 10,
 		// flex: 1,
 		// minHeight: 44,
-		width: 100,
+		// width: 100,
 		paddingHorizontal: 3,
 		flexDirection: "row",
 		flexWrap: "wrap",
@@ -48,7 +49,7 @@ const styles = StyleSheet.create({
 		alignItems: "center",
 		alignContent: "center",
 		justifyContent: "center",
-		height: 50,
+		minHeight: 44,
 	},
 	containerPressed: {
 		opacity: 0.85,

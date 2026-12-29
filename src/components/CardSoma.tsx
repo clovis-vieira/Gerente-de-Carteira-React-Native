@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
+import { View, Text, TouchableOpacity } from "react-native";
 import Entypo from "@expo/vector-icons/Entypo";
 import AntDesign from "@expo/vector-icons/AntDesign";
 import {
@@ -131,8 +131,6 @@ export const CardSoma = ({
 
 	const totais = carteira ? somarCarteira(carteira) : totaisDb;
 	const cor = obterCorSinal(totais.atual, totais.anterior);
-
-	console.log(cor);
 
 	return (
 		<TouchableOpacity

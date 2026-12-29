@@ -97,7 +97,6 @@ export const Card = ({
 		async function carregaCarteira() {
 			const carteira: PropCard | null =
 				await recuperarAtivoSqlite(ticker);
-			console.log(carteira);
 			if (carteira) {
 				setPreco(Number(carteira.precoAtual));
 				setPrecoAnt(Number(carteira.precoAnterior));

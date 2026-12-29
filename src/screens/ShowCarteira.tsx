@@ -1,12 +1,12 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { StatusBar } from "expo-status-bar";
+// import { StatusBar } from "expo-status-bar";
 import {
 	Text,
 	ScrollView,
 	View,
 	StyleSheet,
-	useWindowDimensions,
-	Dimensions,
+	// useWindowDimensions,
+	// Dimensions,
 } from "react-native";
 import { Card } from "@/components/Card";
 import { CardSoma } from "@/components/CardSoma";
@@ -16,11 +16,7 @@ import {
 	type Carteira,
 } from "@/db/sqlite";
 
-type typeProps = {
-	key: number;
-};
-
-export function ShowCarteira(key: typeProps) {
+export function ShowCarteira() {
 	const [carteiraDb, setCarteiraDb] = useState<Carteira>({});
 	const [carregandoDb, setCarregandoDb] = useState(true);
 
@@ -80,34 +76,69 @@ export function ShowCarteira(key: typeProps) {
 	);
 }
 
+// const styles = StyleSheet.create({
+// 	scroll: {
+// 		width: "100%",
+// 		flex: 1,
+// 		marginHorizontal: 0,
+// 	},
+// 	scrollContent: {},
+// 	container: {
+// 		flex: 1,
+// 		backgroundColor: "#abc0ff",
+// 		alignItems: "stretch",
+// 		// justifyContent: "flex-start",
+// 		marginHorizontal: 10,
+// 		paddingHorizontal: 10,
+// 		// marginLeft: 10,
+// 		// marginRight: 10,
+// 		paddingTop: 10,
+// 		borderRadius: 25,
+// 		gap: 10,
+// 		// paddingLeft: 20,
+// 		// marginLeft: 10,
+// 	},
+// 	containerInterno: {
+// 		flex: 1,
+// 		// backgroundColor: "#abc0ff",
+// 		alignItems: "stretch",
+// 		gap: 10,
+// 		// marginRight: 10,
+// 		// paddingRight: 10,
+// 		width: "100%",
+// 	},
+// 	text: {
+// 		fontSize: 20,
+// 		color: "#fff",
+// 		fontWeight: "bold",
+// 		textAlign: "center",
+// 		alignSelf: "stretch",
+// 		marginBottom: 6,
+// 	},
+// });
+
 const styles = StyleSheet.create({
 	scroll: {
 		width: "100%",
 		flex: 1,
-		marginHorizontal: 0,
 	},
-	scrollContent: {},
+	scrollContent: {
+		paddingBottom: 12,
+	},
 	container: {
 		flex: 1,
 		backgroundColor: "#abc0ff",
 		alignItems: "stretch",
-		// justifyContent: "flex-start",
-		marginHorizontal: 10,
-		// marginLeft: 10,
-		// marginRight: 10,
 		paddingTop: 10,
+		paddingHorizontal: 12,
 		borderRadius: 25,
 		gap: 10,
-		paddingLeft: 20,
-		// marginLeft: 10,
 	},
 	containerInterno: {
 		flex: 1,
-		// backgroundColor: "#abc0ff",
+		width: "100%",
 		alignItems: "stretch",
 		gap: 10,
-		marginRight: 10,
-		paddingRight: 10,
 	},
 	text: {
 		fontSize: 20,
@@ -115,6 +146,6 @@ const styles = StyleSheet.create({
 		fontWeight: "bold",
 		textAlign: "center",
 		alignSelf: "stretch",
-		marginBottom: 6,
+		marginBottom: 4,
 	},
 });

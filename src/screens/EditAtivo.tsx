@@ -1,11 +1,13 @@
 import { StyleSheet, Text, TextInput, View } from "react-native";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
 	salvarCarteiraSqlite,
 	type PosicaoAtivo,
-	abrirBancoCarteira,
 	carregarCarteiraSqlite,
+	carregarMovimentacoesSqlite,
 	recuperarAtivoSqlite,
+	apagarPosicao,
+	apagarRegistro,
 } from "@/db/sqlite";
 import { consulta } from "@/engine/consulta";
 import { Botao } from "@/components/Botao";
@@ -16,12 +18,12 @@ export const EditAtivo = () => {
 	const [preco, setPreco] = useState("");
 	const [dataCompra, setDataCompra] = useState("");
 	const [precoAnterior, setPrecoAnterior] = useState("");
+	const [nome, setNome] = useState("");
+	const [dataPregao, setDataPregao] = useState("");
 
 	async function apagarAtivo() {
-		const db = await abrirBancoCarteira();
-		await db.runAsync("DELETE FROM posicoes WHERE ticker = ?", [
-			ticker.trim().toUpperCase(),
-		]);
+		await apagarPosicao(ticker.trim().toUpperCase());
+		await apagarRegistro(ticker.trim().toUpperCase());
 		limparTela();
 	}
 
@@ -37,6 +39,8 @@ export const EditAtivo = () => {
 				if (valores) {
 					setQuantidade(String(valores.quantidade));
 					setPrecoAnterior(String(valores.precoAnterior));
+					setNome(valores.nome);
+					setDataPregao(valores.dataPregao);
 				}
 			}
 		} catch (e) {
@@ -47,65 +51,37 @@ export const EditAtivo = () => {
 	function limparTela() {
 		setQuantidade("");
 		setTicker("");
+		setNome("");
+		setPreco("");
+		setPrecoAnterior("");
+		setDataCompra("");
+		setDataPregao("");
 	}
 
-	// useEffect(() => {
-	// 	const simbolo = ticker.trim().toUpperCase();
-	// 	if (simbolo.length < 4) return;
-
-	// 	let ativo = true;
-	// 	async function interna() {
-	// 		try {
-	// 			const resposta = await consulta(simbolo);
-	// 			if (!ativo) return;
-	// 			if (resposta.valor > 0 && Number.isFinite(resposta.valor)) {
-	// 				setPreco(String(resposta.valor));
-	// 			}
-	// 		} catch (e) {
-	// 			if (ativo) {
-	// 				console.warn(`Falha ao consultar ${simbolo}:`, e);
-	// 			}
-	// 		}
-	// 	}
-	// 	interna();
-	// 	return () => {
-	// 		ativo = false;
-	// 	};
-	// }, [ticker]);
-
-	// async function cadastraAtivo() {
-	// 	const db = await abrirBancoCarteira();
-
-	// 	const posicaoAtivo: PosicaoAtivo = {
-	// 		quantidade: Number(quantidade),
-	// 		precoAtual: Number(preco),
-	// 		precoAnterior: Number(precoAnterior),
-	// 	};
-	// }
-
 	async function atualizarAtivo() {
-		const db = await abrirBancoCarteira();
-
-		// const atual = await consulta(ticker);
-
 		const posicaoAtivo: PosicaoAtivo = {
 			quantidade: Number(quantidade),
-			precoAnterior: Number(precoAnterior),
-			precoAtual: Number(preco),
+			precoAnterior: Number(precoAnterior.replace(",", ".")),
+			precoAtual: Number(preco.replace(",", ".")),
+			ticker: ticker.trim().toUpperCase(),
+			nome: nome.trim(),
+			dataPregao:
+				dataPregao ||
+				dataCompra ||
+				new Date().toISOString().split("T")[0],
 		};
 
-		salvarCarteiraSqlite(db, { [ticker]: posicaoAtivo });
-		const carteira = await carregarCarteiraSqlite(db);
+		await salvarCarteiraSqlite(posicaoAtivo);
+		const carteira = await carregarCarteiraSqlite();
 		console.log("Carteira SQLite:", JSON.stringify(carteira, null, 2));
 		limparTela();
 	}
 
 	async function buscarAtivo() {
 		const simbolo = ticker.trim().toUpperCase();
-		const db = await abrirBancoCarteira();
 
 		try {
-			const resposta = await recuperarAtivoSqlite(db, simbolo);
+			const resposta = await recuperarAtivoSqlite(simbolo);
 			return resposta;
 		} catch (e) {
 			console.warn(
@@ -114,6 +90,21 @@ export const EditAtivo = () => {
 			);
 		}
 	}
+
+	useEffect(() => {
+		let ativo = true;
+		(async () => {
+			const carteira = await carregarCarteiraSqlite();
+			const movs = await carregarMovimentacoesSqlite();
+			if (ativo) {
+				console.log("Carteira\n", carteira);
+				console.log("Movimentaçoes\n", movs);
+			}
+		})();
+		return () => {
+			ativo = false;
+		};
+	}, []);
 
 	return (
 		<>
@@ -152,7 +143,12 @@ export const EditAtivo = () => {
 				/>
 				<View style={styles.containerBotoes}>
 					<Botao title="Apagar" onPress={apagarAtivo} />
-					<Botao title="Alterar" onPress={atualizarAtivo} />
+					<Botao
+						title="Alterar"
+						onPress={() => {
+							atualizarAtivo();
+						}}
+					/>
 					<Botao title="Limpar" onPress={limparTela} />
 				</View>
 			</View>
