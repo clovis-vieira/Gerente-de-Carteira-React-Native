@@ -1,5 +1,5 @@
 import { StyleSheet, Text, Modal, TouchableOpacity, View } from "react-native";
-import { Botao } from "@/components/Botao";
+// import { Botao } from "@/components/Botao";
 
 interface ModalProps {
 	estado: boolean;
@@ -65,14 +65,14 @@ export const ModalAtivos = ({
 							{((precoAtual - precoAnt) * quantidade).toFixed(2)}
 						</Text>
 					</View>
-					<View>
+					{/* <View>
 						<Botao
 							title="Fechar Modal"
 							onPress={() => {
 								onFechar();
 							}}
 						/>
-					</View>
+					</View> */}
 				</TouchableOpacity>
 			</Modal>
 		</>
