@@ -5,9 +5,11 @@ import {
 	ScrollView,
 	View,
 	StyleSheet,
+
 	// useWindowDimensions,
 	// Dimensions,
 } from "react-native";
+import { useColorScheme } from "react-native";
 import { Card } from "@/components/Card";
 import { CardSoma } from "@/components/CardSoma";
 import {
@@ -19,6 +21,8 @@ import {
 export function ShowCarteira() {
 	const [carteiraDb, setCarteiraDb] = useState<Carteira>({});
 	const [carregandoDb, setCarregandoDb] = useState(true);
+
+	const colorScheme = useColorScheme();
 
 	useEffect(() => {
 		let ativo = true;
@@ -57,7 +61,7 @@ export function ShowCarteira() {
 		<>
 			<View style={styles.container}>
 				{/* <StatusBar animated={true} /> */}
-				<Text style={styles.text}>Ativos:</Text>
+				<Text style={styles.text}>Ativos: {colorScheme}</Text>
 				{carregandoDb ? (
 					<Text style={styles.text}>Carregando carteira...</Text>
 				) : (

@@ -140,14 +140,6 @@ const styles = StyleSheet.create({
 		width: "100%",
 	},
 
-	// container: {
-	// 	flex: 1,
-	// 	alignItems: "center",
-	// 	justifyContent: "center",
-	// 	flexDirection: "column",
-	// 	marginTop: 10,
-	// 	borderRadius: 25,
-	// },
 	containerGlobal: {
 		flex: 1,
 		flexDirection: "column",
@@ -155,28 +147,4 @@ const styles = StyleSheet.create({
 		// height: Dimensions.get("window").height * 1.0,
 		alignSelf: "center",
 	},
-	// containerBotoes: {
-	// 	flex: 1,
-	// 	flexDirection: "row",
-	// 	gap: 5,
-	// 	paddingHorizontal: 10,
-	// 	paddingVertical: 10,
-	// 	bottom: 0,
-	// 	// height: 15,
-	// 	// borderWidth: 2,
-	// 	justifyContent: "space-between",
-	// 	// minHeight: 30,
-	// },
-	// caixaBotoes: {
-	// 	// flex: 0.1,
-	// 	flexShrink: 0,
-	// 	flexDirection: "column",
-	// 	paddingTop: 10,
-	// 	marginTop: 10,
-	// 	marginBlock: 10,
-	// 	marginBottom: 10,
-	// 	gap: 3,
-	// 	// borderWidth: 2,
-	// 	justifyContent: "center",
-	// },
 });

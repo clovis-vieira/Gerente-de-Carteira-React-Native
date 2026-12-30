@@ -24,20 +24,31 @@ export const Sobre = () => {
 	// resultados();
 
 	return (
-		<View style={{ flex: 1 }}>
-			<View style={styles.container}>
-				<View style={styles.containerBloco}>
-					<Text>first</Text>
+		<View style={styles.container}>
+			<View style={styles.containerBloco}>
+				<View style={styles.containerTexto}>
+					<Text style={styles.text}>Gerente de Carteira</Text>
+					<Text style={styles.text}>Versão 1.0.0</Text>
+					<Text style={styles.text}>© Caladansoft (2026)</Text>
 				</View>
-				<View style={styles.containerBotao}>
-					<Botao
-						title="Reset"
-						onPress={async () => {
-							await reset();
-							Alert.alert("Database ressetada.");
-						}}
-					/>
-				</View>
+			</View>
+			<View style={styles.containerBotao}>
+				<Botao
+					title="Reset"
+					onPress={async () => {
+						await reset();
+						Alert.alert("Database ressetada.");
+					}}
+				/>
+				<Botao
+					title="Modo"
+					onPress={async () => {
+						() => {
+							console.log("");
+						};
+						Alert.alert("Database ressetada.");
+					}}
+				/>
 			</View>
 		</View>
 	);
@@ -46,18 +57,72 @@ export const Sobre = () => {
 const styles = StyleSheet.create({
 	container: {
 		flex: 1,
-		minWidth: 400,
+		flexDirection: "column",
+		justifyContent: "center",
+		alignItems: "center",
 		backgroundColor: "gray",
-		marginVertical: 15,
-		marginHorizontal: 15,
-		paddingHorizontal: 10,
+		width: "100%",
+		// marginVertical: 15,
+		// marginHorizontal: 15,
+		// paddingHorizontal: 10,
+		// paddingVertical: 10,
+		// paddingLeft: 10,
+		// paddingRight: 25,
 	},
 	containerBloco: {
-		flex: 0.95,
-		backgroundColor: "gray",
+		flex: 1,
+		backgroundColor: "blue",
+		flexDirection: "column",
+		justifyContent: "center",
+		alignItems: "center",
+		width: "100%",
+		// borderColor: "#ffffff",
+		// borderWidth: 2,
+		// borderRadius: 15,
+	},
+	containerTexto: {
+		// flex: 1,
+		backgroundColor: "blue",
+		flexDirection: "column",
+		justifyContent: "center",
+		alignItems: "center",
+		// width: "100%",
+		borderColor: "#ffffff",
+		borderWidth: 2,
+		borderRadius: 15,
+		boxShadow: [
+			{
+				offsetX: -10,
+				offsetY: -16,
+				blurRadius: 12,
+				spreadDistance: 25,
+				color: "rgba(0, 0, 0, 0.12)",
+			},
+			{
+				offsetX: 10,
+				offsetY: 12,
+				blurRadius: 4,
+				inset: true,
+				color: "rgba(255, 255, 255, 0.4)",
+			},
+		],
+		padding: 15,
 	},
 	containerBotao: {
 		flex: 0.05,
+		flexDirection: "row",
+		gap: 7,
+		width: "100%",
 		backgroundColor: "gray",
+		paddingVertical: 15,
+		marginVertical: 15,
+		paddingLeft: 25,
+		paddingRight: 25,
+	},
+	text: {
+		fontStyle: "normal",
+		fontFamily: "Roboto",
+		color: "#ffffff",
+		fontSize: 25,
 	},
 });

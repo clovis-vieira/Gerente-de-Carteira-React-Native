@@ -1,4 +1,5 @@
 import { StyleSheet, Text, Modal, TouchableOpacity, View } from "react-native";
+import { CalculaIr } from "@/engine/Funcoes";
 // import { Botao } from "@/components/Botao";
 
 interface ModalProps {
@@ -22,6 +23,13 @@ export const ModalAtivos = ({
 	corModal = "white",
 	onFechar = () => null,
 }: ModalProps) => {
+	function calculaSaldoIr() {
+		if (precoAtual > precoAnt) {
+			((precoAtual - precoAnt) * quantidade * 0.85).toFixed(2);
+		} else {
+			return "R$ " + ((precoAtual - precoAnt) * quantidade).toFixed(2);
+		}
+	}
 	return (
 		<>
 			<Modal
@@ -64,6 +72,27 @@ export const ModalAtivos = ({
 							Variação R${" "}
 							{((precoAtual - precoAnt) * quantidade).toFixed(2)}
 						</Text>
+						<Text style={styles.textModal}>
+							{" "}
+							IR: (Venda) R$
+							{precoAtual >= precoAnt
+								? (
+										(precoAtual - precoAnt) *
+										quantidade *
+										0.15
+									).toFixed(2)
+								: "0,00"}
+						</Text>
+						<Text style={styles.textModal}>
+							Saldo (Venda) R${" "}
+							{precoAtual >= precoAnt
+								? (
+										(precoAtual - precoAnt) *
+										quantidade *
+										0.85
+									).toFixed(2)
+								: "0,00"}
+						</Text>
 					</View>
 					{/* <View>
 						<Botao
@@ -85,12 +114,22 @@ const styles = StyleSheet.create({
 		marginTop: 200,
 		backgroundColor: "rgba(127, 127, 127, 0.3)",
 	},
+	containerDark: {
+		flex: 0.5,
+		marginTop: 200,
+		backgroundColor: "rgba(127, 127, 127, 0.3)",
+	},
 	containerView: {
 		flex: 1,
 		backgroundColor: "rgba(45, 207, 13, 0.0)",
 		gap: 14,
 	},
 	textModal: {
+		color: "#ffffff",
+		fontSize: 16,
+		textAlign: "center",
+	},
+	textModalDark: {
 		color: "#ffffff",
 		fontSize: 16,
 		textAlign: "center",
