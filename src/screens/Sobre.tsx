@@ -1,41 +1,32 @@
-import { StyleSheet, Text, View, Alert } from "react-native";
+import { useMemo } from "react";
+import { Alert, StyleSheet, Text, View } from "react-native";
 import {
 	carregarCarteiraSqlite,
 	carregarMovimentacoesSqlite,
 	resetDatabase,
 } from "@/db/sqlite";
 import { Botao } from "@/components/Botao";
-import { useEffect, useState } from "react";
+import { useTheme } from "@/theme/ThemeContext";
+import type { AppTheme } from "@/theme/theme";
 
 export const Sobre = () => {
-	async function resultados() {
-		console.log("Carteira\n", await carregarCarteiraSqlite());
-		console.log("Movimentaçoes\n", await carregarMovimentacoesSqlite());
-	}
-	const [modo, setModo] = useState(0);
-
-	console.log(modo);
+	const { mode, theme, toggleTheme } = useTheme();
+	const styles = useMemo(() => createStyles(theme), [theme]);
 
 	async function reset() {
 		await resetDatabase();
 	}
 
-	useEffect(() => {
-		resultados();
-	}, []);
-
-	resultados();
-
 	return (
-		<View style={styles[modo].container}>
-			<View style={styles[modo].containerBloco}>
-				<View style={styles[modo].containerTexto}>
-					<Text style={styles[modo].text}>Gerente de Carteira</Text>
-					<Text style={styles[modo].text}>Versão 1.0.0</Text>
-					<Text style={styles[modo].text}>© Caladansoft (2026)</Text>
+		<View style={styles.container}>
+			<View style={styles.containerBloco}>
+				<View style={styles.containerTexto}>
+					<Text style={styles.text}>Gerente de Carteira</Text>
+					<Text style={styles.text}>Versão 1.0.0</Text>
+					<Text style={styles.text}>© Caladansoft (2026)</Text>
 				</View>
 			</View>
-			<View style={styles[modo].containerBotao}>
+			<View style={styles.containerBotao}>
 				<Botao
 					title="Reset"
 					onPress={async () => {
@@ -44,157 +35,67 @@ export const Sobre = () => {
 					}}
 				/>
 				<Botao
-					title="Modo"
-					onPress={() => setModo(modo === 0 ? 1 : 0)}
+					title={mode === "dark" ? "Modo Claro" : "Modo Escuro"}
+					onPress={toggleTheme}
+				/>
+			</View>
+			<View style={styles.containerBotao}>
+				<Botao
+					title="Debug"
+					onPress={async () => {
+						const carteira = await carregarCarteiraSqlite();
+						const movimentacoes =
+							await carregarMovimentacoesSqlite();
+						console.log(carteira);
+						console.log(movimentacoes);
+						Alert.alert("Veja o log.");
+					}}
+				/>
+				<Botao
+					title="Nada"
+					onPress={() => Alert.alert("Este botão não faz nada")}
 				/>
 			</View>
 		</View>
 	);
 };
 
-const styles = [
+const createStyles = (theme: AppTheme) =>
 	StyleSheet.create({
 		container: {
 			flex: 1,
-			flexDirection: "column",
 			justifyContent: "center",
 			alignItems: "center",
-			backgroundColor: "gray",
+			backgroundColor: theme.colors.background,
 			width: "100%",
-			// marginVertical: 15,
-			// marginHorizontal: 15,
-			// paddingHorizontal: 10,
-			// paddingVertical: 10,
-			// paddingLeft: 10,
-			// paddingRight: 25,
 		},
 		containerBloco: {
 			flex: 1,
-			backgroundColor: "blue",
-			flexDirection: "column",
+			backgroundColor: theme.colors.surface,
 			justifyContent: "center",
 			alignItems: "center",
 			width: "100%",
-			// borderColor: "#ffffff",
-			// borderWidth: 2,
-			// borderRadius: 15,
 		},
 		containerTexto: {
-			// flex: 1,
-			backgroundColor: "blue",
-			flexDirection: "column",
+			backgroundColor: theme.colors.card,
 			justifyContent: "center",
 			alignItems: "center",
-			// width: "100%",
-			borderColor: "#ffffff",
+			borderColor: theme.colors.border,
 			borderWidth: 2,
 			borderRadius: 15,
-			boxShadow: [
-				{
-					offsetX: -10,
-					offsetY: -16,
-					blurRadius: 12,
-					spreadDistance: 25,
-					color: "rgba(0, 0, 0, 0.12)",
-				},
-				{
-					offsetX: 10,
-					offsetY: 12,
-					blurRadius: 4,
-					inset: true,
-					color: "rgba(255, 255, 255, 0.4)",
-				},
-			],
 			padding: 15,
 		},
 		containerBotao: {
-			flex: 0.05,
 			flexDirection: "row",
 			gap: 7,
 			width: "100%",
-			backgroundColor: "gray",
+			backgroundColor: theme.colors.surface,
 			paddingVertical: 15,
-			marginVertical: 15,
-			paddingLeft: 25,
-			paddingRight: 25,
+			paddingHorizontal: 25,
 		},
 		text: {
-			fontStyle: "normal",
 			fontFamily: "Roboto",
-			color: "#ffffff",
+			color: theme.colors.text,
 			fontSize: 25,
 		},
-	}),
-	StyleSheet.create({
-		container: {
-			flex: 1,
-			flexDirection: "column",
-			justifyContent: "center",
-			alignItems: "center",
-			backgroundColor: "darkblue",
-			width: "100%",
-			// marginVertical: 15,
-			// marginHorizontal: 15,
-			// paddingHorizontal: 10,
-			// paddingVertical: 10,
-			// paddingLeft: 10,
-			// paddingRight: 25,
-		},
-		containerBloco: {
-			flex: 1,
-			backgroundColor: "gray",
-			flexDirection: "column",
-			justifyContent: "center",
-			alignItems: "center",
-			width: "100%",
-			// borderColor: "#ffffff",
-			// borderWidth: 2,
-			// borderRadius: 15,
-		},
-		containerTexto: {
-			// flex: 1,
-			backgroundColor: "gray",
-			flexDirection: "column",
-			justifyContent: "center",
-			alignItems: "center",
-			// width: "100%",
-			borderColor: "#ffffff",
-			borderWidth: 2,
-			borderRadius: 15,
-			boxShadow: [
-				{
-					offsetX: -10,
-					offsetY: -16,
-					blurRadius: 12,
-					spreadDistance: 25,
-					color: "rgba(0, 0, 0, 0.12)",
-				},
-				{
-					offsetX: 10,
-					offsetY: 12,
-					blurRadius: 4,
-					inset: true,
-					color: "rgba(255, 255, 255, 0.4)",
-				},
-			],
-			padding: 15,
-		},
-		containerBotao: {
-			flex: 0.05,
-			flexDirection: "row",
-			gap: 7,
-			width: "100%",
-			backgroundColor: "gray",
-			paddingVertical: 15,
-			marginVertical: 15,
-			paddingLeft: 25,
-			paddingRight: 25,
-		},
-		text: {
-			fontStyle: "normal",
-			fontFamily: "Roboto",
-			color: "yellow",
-			fontSize: 25,
-		},
-	}),
-];
+	});

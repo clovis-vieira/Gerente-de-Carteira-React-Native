@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
+import { ThemeProvider, useTheme } from "@/theme/ThemeContext";
 // import { StatusBar } from "expo-status-bar";
 import {
 	Text,
