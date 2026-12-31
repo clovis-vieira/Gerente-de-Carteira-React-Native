@@ -5,11 +5,11 @@ import {
 	ScrollView,
 	View,
 	StyleSheet,
+	useColorScheme,
 
 	// useWindowDimensions,
 	// Dimensions,
 } from "react-native";
-import { useColorScheme } from "react-native";
 import { Card } from "@/components/Card";
 import { CardSoma } from "@/components/CardSoma";
 import {

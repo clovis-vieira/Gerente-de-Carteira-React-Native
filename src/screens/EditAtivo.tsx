@@ -12,6 +12,8 @@ import {
 import { consulta } from "@/engine/consulta";
 import { Botao } from "@/components/Botao";
 
+type tipoModo = number;
+
 export const EditAtivo = () => {
 	const [ticker, setTicker] = useState("");
 	const [quantidade, setQuantidade] = useState("");

@@ -1,5 +1,5 @@
 import { StyleSheet, Text, Modal, TouchableOpacity, View } from "react-native";
-import { CalculaIr } from "@/engine/Funcoes";
+// import { CalculaIr } from "@/engine/Funcoes";
 // import { Botao } from "@/components/Botao";
 
 interface ModalProps {
@@ -23,13 +23,6 @@ export const ModalAtivos = ({
 	corModal = "white",
 	onFechar = () => null,
 }: ModalProps) => {
-	function calculaSaldoIr() {
-		if (precoAtual > precoAnt) {
-			((precoAtual - precoAnt) * quantidade * 0.85).toFixed(2);
-		} else {
-			return "R$ " + ((precoAtual - precoAnt) * quantidade).toFixed(2);
-		}
-	}
 	return (
 		<>
 			<Modal
